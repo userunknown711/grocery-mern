@@ -1,5 +1,5 @@
 const categoryModel = require("../models/categoryModel");
-const coludinary = require("cloudinary");
+const cloudinary = require("cloudinary");
 const sendError = require("../utils/sendError");
 
 //Add Category
@@ -13,7 +13,7 @@ const addCategory = async (req, res) => {
     if (isCategoryExist) {
       sendError(res, 400, "Category Already Exist..!!");
     } else {
-      const result = await coludinary.v2.uploader.upload(categoryImage, {
+      const result = await cloudinary.v2.uploader.upload(categoryImage, {
         folder: "category",
       });
       const newCategory = await categoryModel.create({
@@ -85,7 +85,7 @@ const updateCategory = async (req, res) => {
       if (req.body.categoryImage !== "") {
         const { categoryImage } = req.body;
 
-        const result = await coludinary.v2.uploader.upload(categoryImage, {
+        const result = await cloudinary.v2.uploader.upload(categoryImage, {
           folder: "category",
         });
         category.categoryImage = result.url;

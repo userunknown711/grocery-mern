@@ -4,7 +4,7 @@ const Header = () => {
   return (
     <>
       <div className="admin-header">
-        <h1>Hello Pradip</h1>
+        <h1>Hello Alam</h1>
       </div>
     </>
   );

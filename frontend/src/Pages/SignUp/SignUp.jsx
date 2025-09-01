@@ -42,6 +42,10 @@ const SignUp = () => {
     const confirmPassword = e.target.cPassword.value;
 
     if (firstName && lastName && email && password && confirmPassword) {
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
       const userData = {
         firstName,
         lastName,

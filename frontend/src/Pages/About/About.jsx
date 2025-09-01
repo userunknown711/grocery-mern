@@ -28,19 +28,19 @@ const About = () => {
                 src="https://media.licdn.com/dms/image/v2/D5603AQGbeRJ8DA3BBA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1676695469014?e=1745452800&v=beta&t=MkkV5cX7nKh3ARf2-Ca9cSTIyKDFT4JlIrLKzBKOr58"
                 alt="Founder"
               />
-              <h1>Pradip Khamkar</h1>
+              <h1>Md Alam</h1>
               <button
                 onClick={() =>
-                  window.open("https://khamkarpradip.netlify.app/", "_blank")
+                  window.open("https://www.google.com/", "_blank")
                 }
               >
                 Visit Website
               </button>
               <br />
               <p>
-                This is a sample wesbite made by @Pradip Khamkar.
+                This is a  wesbite made by @Md Alam.
                 <br />
-                Only with the purpose to Learning MERN Stack
+                For More Deltails Contact Us
               </p>
             </div>
           </div>

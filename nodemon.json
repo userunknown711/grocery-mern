@@ -1,0 +1,16 @@
+{
+  "watch": [
+    "backend/**/*.js"
+  ],
+  "ignore": [
+    "frontend/build/**",
+    "backend/public/uploads/**",
+    "**/*.log"
+  ],
+  "ext": "js,json",
+  "execMap": {
+    "js": "node"
+  }
+}
+
+

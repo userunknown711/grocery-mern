@@ -1,5 +1,5 @@
 const productModel = require("../models/productModel");
-const coludinary = require("cloudinary");
+const cloudinary = require("cloudinary");
 const sendError = require("../utils/sendError");
 const { filterData } = require("../utils/filterQuery");
 
@@ -15,7 +15,7 @@ const addProduct = async (req, res) => {
         kgOption.push(kg);
       });
 
-      const result = await coludinary.v2.uploader.upload(image, {
+      const result = await cloudinary.v2.uploader.upload(image, {
         folder: "products",
       });
 
@@ -26,7 +26,7 @@ const addProduct = async (req, res) => {
         category,
         kilogramOption: kgOption,
         public_id: result.public_id,
-        url: result.url,
+        url: result.secure_url,
       });
 
       res.status(201).json({
@@ -84,10 +84,10 @@ const updateProduct = async (req, res) => {
     if (productId) {
       const isProductExit = await productModel.findById(productId);
       if (image !== "") {
-        const result = await coludinary.v2.uploader.upload(image, {
+        const result = await cloudinary.v2.uploader.upload(image, {
           folder: "products",
         });
-        isProductExit.url = result.url;
+        isProductExit.url = result.secure_url;
         isProductExit.public_id = result.public_id;
         isProductExit.name = name;
         isProductExit.rate = rate;

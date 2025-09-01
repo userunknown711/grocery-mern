@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-const validator = require("validators");
 
 const userSchema = new mongoose.Schema({
   firstName: {
@@ -24,6 +23,7 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: [true, "Please Enter Your Email"],
     unique: true,
+    lowercase: true,
   },
 
   password: {

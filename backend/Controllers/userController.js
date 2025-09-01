@@ -9,32 +9,38 @@ const { sendToken, sendCookie } = require("../utils/sendToken");
 const userRegister = async (req, res) => {
   try {
     const { firstName, lastName, email, password, confirmPassword } = req.body;
+    
+    if (!firstName || !lastName || !email || !password || !confirmPassword) {
+      return sendError(res, 400, ["All fields are required"]);
+    }
+    
     const isUserExit = await userModel.findOne({ email: email });
     if (isUserExit) {
-      res.status(400).json({
+      return res.status(400).json({
         success: false,
         message: ["Oops! Email Already Exit..!!"],
       });
-    } else {
-      if (password == confirmPassword) {
-        const NewUser = await userModel.create({
-          firstName,
-          lastName,
-          email,
-          password,
-        });
-        const salt = await bcrypt.genSalt(10);
-        NewUser.password = await bcrypt.hash(NewUser.password, salt);
-        await NewUser.save();
-        res.status(201).json({
-          success: true,
-          message: "User Register SuccessFully..!!",
-          NewUser,
-        });
-      } else {
-        sendError(res, 400, ["Passwords Field Mismatch"]);
-      }
     }
+    
+    if (password !== confirmPassword) {
+      return sendError(res, 400, ["Passwords Field Mismatch"]);
+    }
+    
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+    
+    const NewUser = await userModel.create({
+      firstName,
+      lastName,
+      email,
+      password: hashedPassword,
+    });
+    
+    res.status(201).json({
+      success: true,
+      message: "User Register SuccessFully..!!",
+      NewUser,
+    });
   } catch (error) {
     if (error.name === "ValidationError") {
       const errors = {};

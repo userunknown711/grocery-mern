@@ -13,7 +13,7 @@ import { useState } from "react";
 const Footer = () => {
   const [message, setMessage] = useState();
   // const sendMessage = () => {
-  //   window.location = `https://wa.me/7350403908?text=${message}`;
+  //   window.location = `https://wa.me/9311577245?text=${message}`;
   // };
   return (
     <>
@@ -29,22 +29,22 @@ const Footer = () => {
                 Grocery, Fruits And Dairy Products
               </p>
               <div className="share">
-                {/* <Link>
+                <Link>
                   <i
                     onClick={() => {
-                      window.location = `https://wa.me/7350403908?text=Say Hello..!!`;
+                      window.location = `https://wa.me/9311577245?text=Say Hello..!!`;
                     }}
                   >
                     {<IoLogoWhatsapp />}
                   </i>
-                </Link> */}
-                {/* <a href="https://instagram.com/khamkar_pradip25">
+                </Link>
+                <a href="https://instagram.com/">
                   <i>{<SlSocialInstagram />}</i>
-                </a> */}
-                {/* <Link to="">
+                </a>
+                <Link to="">
                   <i>{<TiSocialTwitter />}</i>
-                </Link> */}
-                <a href="https://in.linkedin.com/in/pradip-khamkar-9a5b88259?trk=people-guest_people_search-card">
+                </Link>
+                <a href="https://www.linkedin.com/in/md-alam-52a9b134a/">
                   <i>{<TiSocialLinkedin />}</i>
                 </a>
               </div>
@@ -58,21 +58,21 @@ const Footer = () => {
                 <i>
                   <MdPhoneForwarded />
                 </i>
-                +91 7350403908
+                +91 9311577245
               </Link>
 
-              <a href="mailto:khamkarpradip20@gmail.com" className="links">
+              <a href="mailto:md.alam.offical@gmail.com" className="links">
                 <i>
                   <MdOutlineMarkEmailRead />
                 </i>
-                khamkarpradip20@gmail.com
+                officialmohdalam@gmail.com
               </a>
 
               <Link className="links">
                 <i>
                   <RiMapPin2Line />
                 </i>
-                Pune , India -413728
+                Delhi , India 110046
               </Link>
             </div>
 
@@ -126,7 +126,7 @@ const Footer = () => {
             </div>
           </div>
           <div className="credit">
-            Created By <span>Pradip Khamkar </span> | All Right Reserved
+          @2025 Grocery Shop. All rights reserved.
           </div>
         </section>
       </footer>

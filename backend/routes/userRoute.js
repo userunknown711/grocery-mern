@@ -31,6 +31,8 @@ const isAuthUser = require("../middleware/isAuthUser");
 //Public Route
 route.post("/register", userRegister);
 route.post("/login", userLogin);
+
+
 route.post("/send-reset-password-email", sendUserPasswordResetEmail);
 route.post("/reset-password/:id/:token", userPasswordReset);
 

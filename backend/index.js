@@ -1,6 +1,10 @@
 //Config
+// if (process.env.NODE_ENV !== "PRODUCTION") {
+//   require("dotenv").config({ path: "backend/.env" });
+// }
+//Config
 if (process.env.NODE_ENV !== "PRODUCTION") {
-  require("dotenv").config({ path: "backend/.env" });
+  require("dotenv").config(); // remove the path
 }
 
 const cloudinary = require("cloudinary");
@@ -36,11 +40,7 @@ cloudinary.config({
   api_secret: process.env.CLOUD_API_SECRET_KEY,
 });
 
-app.listen(process.env.PORT, "localHost", () => {
-  console.log(`Server Running At http://localhost:${process.env.PORT}`);
-});
-
-//Load Route
+//Load Route - API routes must come before static files
 app.use("/api/user", userRoutes);
 app.use("/api/product", productRoute);
 app.use("/api/category", categoryRoute);
@@ -48,7 +48,27 @@ app.use("/api/category", categoryRoute);
 //Access Front End Static Files
 app.use(express.static(path.join(__dirname, "../frontend/build")));
 
-//Access Front End All URL
+//Access Front End All URL (only for GET requests)
 app.get("/*", (req, res) => {
   res.sendFile(path.resolve(__dirname, "../frontend/build/index.html"));
+});
+
+const server = app.listen(process.env.PORT, "localhost", () => {
+  console.log(`Server Running At http://localhost:${process.env.PORT}`);
+});
+
+// Graceful error handling and shutdown to avoid nodemon crashes
+process.on("unhandledRejection", (reason) => {
+  console.error("Unhandled Rejection:", reason);
+});
+
+process.on("uncaughtException", (err) => {
+  console.error("Uncaught Exception:", err);
+});
+
+process.on("SIGINT", async () => {
+  console.log("\nShutting down server...");
+  server.close(() => {
+    console.log("HTTP server closed");
+  });
 });

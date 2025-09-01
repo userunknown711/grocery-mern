@@ -5,7 +5,10 @@
   "main": "backend/index.js",
   "scripts": {
     "start": "node backend/index.js",
-    "dev": "nodemon backend/index.js"
+    "dev": "nodemon --legacy-watch backend/index.js",
+    "seed": "node backend/seedProducts.js",
+    "fix:urls": "node backend/scripts/fixProductUrls.js",
+    "fix:images": "node backend/scripts/fixBrokenProductImages.js"
   },
   "author": "",
   "license": "ISC",
